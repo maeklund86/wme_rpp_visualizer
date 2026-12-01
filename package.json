@@ -8,7 +8,7 @@
         "test": "vp test"
     },
     "devDependencies": {
-        "vite-plus": "1.4.0",
+        "vite-plus": "1.5.1",
         "wme-sdk-typings": "https://web-assets.waze.com/wme_sdk_docs/production/latest/wme-sdk-typings.tgz"
     },
     "overrides": {
