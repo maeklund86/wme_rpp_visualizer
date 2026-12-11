@@ -9,12 +9,11 @@
         "update-sdk": "node scripts/update-wme-sdk-typings.mjs"
     },
     "devDependencies": {
-        "vite-plus": "1.5.1",
+        "vite-plus": "1.10.0",
         "wme-sdk-typings": "https://web-assets.waze.com/wme_sdk_docs/production/v2.382-8-g2fdf5cd1cc/wme-sdk-typings.tgz"
     },
     "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
-        "vitest": "5.0.5"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000"
     },
     "packageManager": "npm@11.19.1"
 }

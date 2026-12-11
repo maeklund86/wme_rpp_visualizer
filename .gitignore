@@ -10,3 +10,4 @@ entities.json
 
 # Agent workspace
 .agents/
+.vitest/
