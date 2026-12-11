@@ -5,7 +5,8 @@
     "scripts": {
         "build": "vp build && node scripts/verify-userscript-build.mjs",
         "check": "vp check",
-        "test": "vp test"
+        "test": "vp test",
+        "update-sdk": "node scripts/update-wme-sdk-typings.mjs"
     },
     "devDependencies": {
         "vite-plus": "1.4.0",
