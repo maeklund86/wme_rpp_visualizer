@@ -1,6 +1,21 @@
+import { existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { fileURLToPath, URL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vite-plus/test';
-import {
+
+// The update script lives at the WME theme root (`repos/wme/scripts/` in
+// homerepo), outside this repo. Load it by absolute path with Node's
+// require: the test runner clamps relative imports to this repo root and
+// refuses files outside it. A standalone clone of this repo (for example
+// CI) has no theme root beside it, so no shared script exists there. Skip
+// the suites only then. If the script exists, load it directly: a load
+// failure must fail the tests, not skip them.
+const scriptPath = fileURLToPath(new URL('../../scripts/update-wme-sdk-typings.mjs', import.meta.url));
+const hasSharedScript = existsSync(scriptPath);
+const loadedSdk = hasSharedScript ? createRequire(import.meta.url)(scriptPath) : null;
+// The suites skip when hasSharedScript is false, so they never call these then.
+const {
     compareSdkVersions,
     declarationDiffLines,
     isValidSdkVersion,
@@ -9,7 +24,8 @@ import {
     removeTypingsLockEntry,
     replaceTypingsUrl,
     versionFromPinUrl,
-} from '../scripts/update-wme-sdk-typings.mjs';
+} = loadedSdk ?? {};
+const describeSdk = hasSharedScript ? describe : describe.skip;
 
 function buildTarGz(members) {
     const chunks = [];
@@ -32,7 +48,7 @@ function buildTarGz(members) {
     return gzipSync(Buffer.concat(chunks));
 }
 
-describe('pinned typings URL', () => {
+describeSdk('pinned typings URL', () => {
     it('builds the immutable versioned URL for a typings version', () => {
         expect(pinUrlForVersion('v2.382-8-g2fdf5cd1cc')).toBe(
             'https://web-assets.waze.com/wme_sdk_docs/production/v2.382-8-g2fdf5cd1cc/wme-sdk-typings.tgz',
@@ -99,7 +115,7 @@ describe('pinned typings URL', () => {
     });
 });
 
-describe('typings lock entry removal', () => {
+describeSdk('typings lock entry removal', () => {
     it('removes only the typings entry and keeps the lockfile formatting', () => {
         const before = `{
   "name": "demo",
@@ -157,7 +173,7 @@ describe('typings lock entry removal', () => {
     });
 });
 
-describe('tarball member reading', () => {
+describeSdk('tarball member reading', () => {
     it('reads a named member from a gzipped tarball', () => {
         const tarball = buildTarGz([
             ['package/package.json', '{\n  "version": "v2.382-8-g2fdf5cd1cc"\n}\n'],
@@ -181,7 +197,7 @@ describe('tarball member reading', () => {
     });
 });
 
-describe('declaration diff lines', () => {
+describeSdk('declaration diff lines', () => {
     it('lists removed then added declaration lines, ignoring blank lines', () => {
         const before =
             '\tdeclare const READY: "ready";\n\tdeclare const OLD: "old";\n\n\tdeclare const SAME: "same";\n';
