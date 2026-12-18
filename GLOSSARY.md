@@ -23,8 +23,7 @@ A map marking that visualizes an RPP, its entry point, or its connection to a ro
 The updating of displayed Annotations after a change to an RPP, Entry point, Road segment, map view, or display setting.
 
 **WME SDK typings**:
-Waze's published TypeScript declarations for the WME SDK. Each repo pins one version by its immutable versioned URL and updates it only through `npm run update-sdk`.
-_Avoid_: latest typings, vendored typings
+See the shared definition in the WME theme [`GLOSSARY-MAP.md`](../GLOSSARY-MAP.md) in homerepo.
 
 ## External references
 
